@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Книжный магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-light: #B8B0A0;
+            --bg-dark: #282828;
+            --text-main: #181818;
+            --text-muted: #504848;
+            --accent-gray: #887878;
+            --accent-dark: #484048;
+            --card-bg: #F4F1EA;
+        }
+
+        body { font-family: Georgia, serif; background-color: var(--bg-light) !important; color: var(--text-main); }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7) !important; 
+            border-bottom: 2px solid var(--accent-dark) !important;
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.1);
+        }
+        .navbar-brand span { color: var(--text-main); font-size: 20px; }
+        .nav-link { color: var(--text-main) !important; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--accent-gray) !important; }
+
+        #catalog-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        #catalog-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background-color: var(--accent-gray);
+            border-radius: 2px;
+        }
+
+        .filter-sidebar h4 { color: var(--text-main); font-weight: bold; }
+        .form-check-label { color: var(--text-muted); cursor: pointer; }
+        .form-check-input:checked { background-color: var(--accent-dark); border-color: var(--accent-dark); }
+        .filter-form input[type="text"] {
+            border-radius: 20px;
+            border: 1px solid var(--accent-gray);
+            background-color: #ffffff;
+            padding: 8px 15px;
+            color: var(--text-main);
+        }
+        .filter-form input[type="text"]:focus {
+            border-color: var(--accent-dark);
+            box-shadow: 0 0 0 0.25rem rgba(136, 120, 120, 0.25);
+        }
+        
+        #applyFilters {
+            background-color: var(--bg-dark) !important;
+            color: #ffffff !important;
+            border: none;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+        #applyFilters:hover {
+            background-color: var(--accent-gray) !important;
+            transform: translateY(-2px);
+        }
+
+        .book-card { 
+            background-color: var(--card-bg); 
+            border: 2px solid var(--accent-gray) !important; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+            box-shadow: 0 4px 10px rgba(24, 24, 24, 0.05);
+            border-radius: 20px;
+        }
+        .book-card:hover { 
+            transform: translateY(-6px); 
+            box-shadow: 0 12px 24px rgba(24, 24, 24, 0.2); 
+            border-color: var(--accent-dark) !important; 
+        }
+        .book-card img { border-radius: 12px; box-shadow: 0 4px 8px rgba(24, 24, 24, 0.15); }
+        .book-title { color: var(--text-main); font-weight: bold; }
+        .book-author { color: var(--text-muted) !important; }
+        .book-card .price { font-weight: bold; font-size: 18px; color: var(--text-main); }
+        .add-to-cart { color: var(--accent-gray) !important; transition: color 0.3s ease, transform 0.3s ease; }
+        .add-to-cart:hover { color: var(--text-main) !important; transform: scale(1.15); }
+
+        footer {
+            background-color: var(--text-main) !important; 
+            border-top: none !important;
+            color: var(--bg-light);
+        }
+        footer .btn-dark {
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important;
+            color: #ffffff !important; 
+            transition: all 0.3s ease;
+        }
+        footer .btn-dark:hover {
+            background-color: var(--bg-light) !important; 
+            border-color: var(--bg-light) !important;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 768px) {
+            #catalog-title { font-size: 32px; }
+            .book-card { flex-direction: column !important; }
+            .book-card img {
+                width: 100% !important;
+                height: 220px !important;
+                margin-right: 0 !important;
+                margin-bottom: 12px;
+            }
+            .book-card .d-flex.flex-column { width: 100%; }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+          <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="index.html">
+                <img src="images/cover55.jpg" alt="Логотип BoundTom" class="rounded-circle me-2 me-md-3 object-fit-cover" style="width: 50px; height: 50px; border: 2px solid var(--accent-dark);">
+                <span class="fw-bold">BoundTom</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <i class="bi bi-list fs-2" style="color: var(--text-main);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center pt-3 pt-lg-0">
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="index.html">Главная</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="catalog.html">Каталог</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="cart.html">Корзина</a>
+                  <a href="login.html" class="mt-2 mt-lg-0" style="color: var(--text-main);"><i class="bi bi-person fs-4"></i></a>
+                </div>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <div class="container-fluid px-4 px-md-5 pt-3">
+            <button onclick="history.back()" class="btn btn-dark rounded-pill px-4 fw-bold" style="background-color: var(--bg-dark) !important; border-color: var(--bg-dark) !important;">
+                <i class="bi bi-arrow-left me-2"></i>Назад
+            </button>
+        </div>
+        
+        <div class="container-fluid py-5 px-4 px-md-5">
+            <h1 id="catalog-title">Каталог</h1>
+            
+            <div class="row">
+                <aside class="col-md-3 mb-4">
+                    <div class="filter-sidebar">
+                        <form class="filter-form" id="filterForm" onsubmit="event.preventDefault();">
+                            <h4 class="mb-3">Жанры</h4>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="genre" value="fantasy" id="genre1">
+                                <label class="form-check-label" for="genre1">Фантастика</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="genre" value="classic" id="genre2">
+                                <label class="form-check-label" for="genre2">Классика</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="genre" value="detective" id="genre3">
+                                <label class="form-check-label" for="genre3">Детективы</label>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" name="genre" value="prose" id="genre4">
+                                <label class="form-check-label" for="genre4">Современная проза</label>
+                            </div>
+                            
+                            <hr style="border-color: var(--accent-gray);">
+                            
+                            <h4 class="mb-3">Автор</h4>
+                            <div class="mb-4">
+                                <input type="text" name="author" class="form-control form-control-sm" placeholder="Поиск">
+                            </div>
+                            
+                            <button type="button" id="applyFilters" class="btn w-100 rounded-pill py-2 fw-bold">Применить</button>
+                        </form>
+                    </div>
+                </aside>
+
+                <section class="col-md-9">
+                    <div class="row g-4" id="books-container">
+                        <!-- Карточка 1 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="classic" data-author="эмили бронте">
+                            <a href="product.html?id=1" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat1.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Грозовой перевал</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Эмили Бронте</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">340 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="1"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 2 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="fantasy" data-author="анна джейн">
+                            <a href="product.html?id=2" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat2.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Тайна черного дракона</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Анна Джейн</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">600 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="2"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 3 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="prose" data-author="ким чжи хе">
+                            <a href="product.html?id=3" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat3.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Книжная кухня</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Ким Чжи Хе</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">470 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="3"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 4 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="classic" data-author="дмитрий сергеевич лихачёв">
+                            <a href="product.html?id=4" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat4.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Письма о добром</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Д. С. Лихачёв</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">400 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="4"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 5 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="fantasy" data-author="даха тараторина">
+                            <a href="product.html?id=5" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat5.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Хозяин болота</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Даха Тараторина</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">510 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="5"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 6 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="detective" data-author="лариса назарова анастасия лозинская">
+                            <a href="product.html?id=6" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat6.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Мистический детектив</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Л. Назарова, А. Лозинская</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">320 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="6"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 7 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="detective" data-author="анна старобинец">
+                            <a href="product.html?id=7" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat7.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Темное прошлое</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Анна Старобинец</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">190 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="7"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 8 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="prose" data-author="ольга попова">
+                            <a href="product.html?id=8" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat8.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">С любовью из книжного</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Ольга Попова</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">430 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="8"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+
+                        <!-- Карточка 9 -->
+                        <div class="col-md-6 col-lg-4 book-item" data-genre="prose" data-author="сара джио">
+                            <a href="product.html?id=9" class="text-decoration-none d-block h-100">
+                                <article class="book-card p-3 h-100 d-flex">
+                                    <img src="images/cat9.jpg" alt="Обложка" class="me-3 flex-shrink-0 object-fit-cover" style="width: 120px; height: 180px;">
+                                    <div class="d-flex flex-column justify-content-between flex-grow-1 py-1">
+                                        <div>
+                                            <h6 class="fw-bold mb-1 book-title" style="font-size: 17px;">Из Лондона с любовью</h6>
+                                            <p class="mb-0 book-author" style="font-size: 14px;">Сара Джио</p>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="price">545 р.</span>
+                                            <button class="btn btn-link p-0 add-to-cart" data-id="9"><i class="bi bi-cart2 fs-5"></i></button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <a href="admin.html" class="btn btn-dark fw-bold rounded-pill px-4 py-2">Административная панель</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterBtn = document.getElementById('applyFilters');
+        const authorInput = document.querySelector('input[name="author"]');
+        const genreCheckboxes = document.querySelectorAll('input[name="genre"]');
+        const bookItems = document.querySelectorAll('.book-item'); 
+
+        filterBtn.addEventListener('click', function() {
+            const selectedGenres = [];
+            genreCheckboxes.forEach(cb => {
+                if (cb.checked) selectedGenres.push(cb.value);
+            });
+            const authorQuery = authorInput.value.trim().toLowerCase();
+
+            bookItems.forEach(book => {
+                const bookGenre = book.getAttribute('data-genre');
+                const bookAuthor = book.getAttribute('data-author');
+                const matchesGenre = selectedGenres.length === 0 || selectedGenres.includes(bookGenre);
+                const matchesAuthor = authorQuery === '' || bookAuthor.includes(authorQuery);
+
+                if (matchesGenre && matchesAuthor) {
+                    book.style.display = 'block';
+                } else {
+                    book.style.display = 'none';
+                }
+            });
+        });
+
+        const booksData = {
+            1: { title: "Грозовой перевал", author: "Эмили Бронте", price: 340, image: "images/cat1.jpg" },
+            2: { title: "Тайна черного дракона", author: "Анна Джейн", price: 600, image: "images/cat2.jpg" },
+            3: { title: "Книжная кухня", author: "Ким Чжи Хе", price: 470, image: "images/cat3.jpg" },
+            4: { title: "Письма о добром и прекрасном", author: "Дмитрий Сергеевич Лихачёв", price: 400, image: "images/cat4.jpg" },
+            5: { title: "Хозяин болота", author: "Даха Тараторина", price: 510, image: "images/cat5.jpg" },
+            6: { title: "Мистический детектив", author: "Лариса Назарова, Анастасия Лозинская", price: 320, image: "images/cat6.jpg" },
+            7: { title: "Темное прошлое", author: "Анна Старобинец", price: 190, image: "images/cat7.jpg" },
+            8: { title: "С любовью из книжного", author: "Ольга Попова", price: 430, image: "images/cat8.jpg" },
+            9: { title: "Из Лондона с любовью", author: "Сара Джио", price: 545, image: "images/cat9.jpg" }
+        };
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const bookId = this.getAttribute('data-id');
+                const book = booksData[bookId];
+                
+                if (book) {
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingBook = cart.find(item => item.id === bookId);
+                    
+                    if (existingBook) {
+                        existingBook.qty += 1;
+                    } else {
+                        cart.push({ id: bookId, ...book, qty: 1 });
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert(`Книга "${book.title}" добавлена в корзину!`);
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

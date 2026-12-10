@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Административная панель - Книжный магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-light: #B8B0A0;
+            --bg-dark: #282828;
+            --text-main: #181818;
+            --text-muted: #504848;
+            --accent-gray: #887878;
+            --accent-dark: #484048;
+            --card-bg: #F4F1EA;
+        }
+
+        body { 
+            font-family: Georgia, serif; 
+            background-color: var(--bg-light) !important; 
+            color: var(--text-main);
+            margin: 0; padding: 0;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7) !important; 
+            border-bottom: 2px solid var(--accent-dark) !important;
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.1);
+        }
+        .navbar-brand span { color: var(--text-main); font-size: 20px; }
+        .nav-link { color: var(--text-main) !important; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--accent-gray) !important; }
+
+        .admin-sidebar { 
+            background-color: var(--bg-dark); 
+            color: #F4F1EA; 
+            min-height: calc(100vh - 70px); 
+            padding-top: 30px; 
+        }
+        .sidebar-link { 
+            color: #B8B0A0; 
+            text-decoration: none; 
+            display: block; 
+            font-size: 18px; 
+            margin-bottom: 25px; 
+            padding-left: 30px; 
+            transition: color 0.3s ease;
+        }
+        .sidebar-link:hover { color: #F4F1EA; }
+        
+        .admin-content { 
+            background-color: var(--bg-light); 
+            padding: 40px; 
+            min-height: calc(100vh - 70px); 
+        }
+        
+        #admin-title { 
+            font-size: 42px; 
+            font-weight: bold; 
+            text-align: center; 
+            margin-bottom: 40px; 
+            color: var(--text-main); 
+        }
+        .admin-content h3 { 
+            font-size: 24px; 
+            font-weight: bold; 
+            margin-bottom: 20px; 
+            color: var(--text-main);
+        }
+
+        .custom-table-container { 
+            background-color: #F4F1EA; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            margin-bottom: 40px; 
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.05);
+            border: 1px solid var(--accent-gray);
+        }
+        .custom-table { margin-bottom: 0; }
+        .custom-table thead { background-color: var(--accent-dark); color: #F4F1EA; }
+        .custom-table th, .custom-table td { padding: 15px 20px; border: none; vertical-align: middle; color: var(--text-main); }
+        .custom-table tbody tr { border-bottom: 1px solid #F4F1EA; transition: background-color 0.3s ease, transform 0.2s ease; }
+        .custom-table tbody tr:hover { background-color: #F4F1EA; transform: translateX(5px); }
+        
+        .cover-placeholder { background-color: var(--accent-gray); width: 40px; height: 60px; border-radius: 5px; }
+        .status-badge { 
+            padding: 5px 15px; 
+            border-radius: 20px; 
+            font-size: 14px; 
+            display: inline-block; 
+            font-weight: bold;
+        }
+        .status-badge.paid { background-color: #5a7d5a; color: #F4F1EA; }
+        .status-badge.delivery { background-color: var(--accent-gray); color: #F4F1EA; }
+
+        footer {
+            background-color: var(--text-main) !important; 
+            border-top: none !important;
+            color: var(--bg-light);
+        }
+        footer .btn-dark {
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important;
+            color: #F4F1EA !important; 
+            transition: all 0.3s ease;
+        }
+        footer .btn-dark:hover {
+            background-color: var(--bg-light) !important; 
+            border-color: var(--bg-light) !important;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar { min-height: auto; padding: 16px 0; }
+            .sidebar-link { margin-bottom: 14px; padding-left: 20px; font-size: 16px; }
+            .admin-content { padding: 20px 16px; }
+            #admin-title { font-size: 28px; }
+            .custom-table th, .custom-table td { padding: 10px 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+          <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="index.html">
+               <img src="images/cover55.jpg" alt="Логотип BoundTom" class="rounded-circle me-2 me-md-3 object-fit-cover" style="width: 50px; height: 50px; border: 2px solid var(--accent-dark);">
+               <span class="fw-bold">BoundTom</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <i class="bi bi-list fs-2" style="color: var(--text-main);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center pt-3 pt-lg-0">
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="index.html">Главная</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="catalog.html">Каталог</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="cart.html">Корзина</a>
+                  <a href="login.html" class="mt-2 mt-lg-0" style="color: var(--text-main);"><i class="bi bi-person fs-4"></i></a>
+                </div>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1 d-flex flex-column flex-md-row">
+        <aside class="admin-sidebar col-12 col-md-3">
+            <a href="#" class="sidebar-link">Панель<br>мониторинга</a>
+            <a href="#" class="sidebar-link">Книги</a>
+            <a href="#" class="sidebar-link">Заказы</a>
+            <a href="#" class="sidebar-link">Пользователи</a>
+        </aside>
+
+        <section class="admin-content col-12 col-md-9">
+            <div class="mb-3">
+                <button onclick="history.back()" class="btn btn-dark rounded-pill px-4 fw-bold" style="background-color: var(--bg-dark) !important; border-color: var(--bg-dark) !important;">
+                    <i class="bi bi-arrow-left me-2"></i>Назад
+                </button>
+            </div>
+
+            <h1 id="admin-title">Административная панель</h1>
+            
+            <div class="mb-5">
+                <h3>Управление книгами</h3>
+                <div class="custom-table-container table-responsive">
+                    <table class="table custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Обложка</th>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th>Остаток</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><div class="cover-placeholder"></div></td>
+                                <td>Название книги</td>
+                                <td>*** ₽</td>
+                                <td>кол-во</td>
+                                <td>
+                                    <a href="#" class="text-dark me-3" style="color: var(--text-main) !important;"><i class="bi bi-pencil-square fs-5"></i></a>
+                                    <a href="#" class="text-dark" style="color: var(--text-main) !important;"><i class="bi bi-trash fs-5"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><div class="cover-placeholder"></div></td>
+                                <td>Название книги</td>
+                                <td>*** ₽</td>
+                                <td>кол-во</td>
+                                <td>
+                                    <a href="#" class="text-dark me-3" style="color: var(--text-main) !important;"><i class="bi bi-pencil-square fs-5"></i></a>
+                                    <a href="#" class="text-dark" style="color: var(--text-main) !important;"><i class="bi bi-trash fs-5"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <h3>Последние заказы</h3>
+                  <div class="custom-table-container table-responsive">
+                    <table class="table custom-table">
+                        <thead>
+                            <tr>
+                                <th>Заказ ID</th>
+                                <th>Клиент</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Общая сумма</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>******</td>
+                                <td>Фамилия Имя</td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm border-secondary" style="max-width: 150px; background-color: var(--card-bg); border-color: var(--accent-gray);">
+                                </td>
+                                <td><span class="status-badge paid">Оплачен</span></td>
+                                <td>*** ₽</td>
+                            </tr>
+                            <tr>
+                                <td>******</td>
+                                <td>Фамилия Имя</td>
+                                <td>
+                                    <input type="date" class="form-control form-control-sm border-secondary" style="max-width: 150px; background-color: var(--card-bg); border-color: var(--accent-gray);">
+                                </td>
+                                <td><span class="status-badge delivery">В доставке</span></td>
+                                <td>**** ₽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <a href="admin.html" class="btn btn-dark fw-bold rounded-pill px-4 py-2">Административная панель</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

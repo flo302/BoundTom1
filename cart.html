@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Книжный магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-light: #B8B0A0;
+            --bg-dark: #282828;
+            --text-main: #181818;
+            --text-muted: #504848;
+            --accent-gray: #887878;
+            --accent-dark: #484048;
+            --card-bg: #F4F1EA;
+        }
+
+        body { font-family: Georgia, serif; background-color: var(--bg-light) !important; color: var(--text-main); }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7) !important; 
+            border-bottom: 2px solid var(--accent-dark) !important;
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.1);
+        }
+        .navbar-brand span { color: var(--text-main); font-size: 20px; }
+        .nav-link { color: var(--text-main) !important; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--accent-gray) !important; }
+
+        #cart-title { 
+            font-size: 42px; 
+            font-weight: bold; 
+            color: var(--text-main); 
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        #cart-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background-color: var(--accent-gray);
+            border-radius: 2px;
+        }
+
+        .cart-item { 
+            background-color: #ffffff; 
+            color: var(--text-main); 
+            border-radius: 20px; 
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.05);
+            border: 2px solid var(--accent-gray);
+        }
+        .cart-summary { 
+            background-color: #ffffff; 
+            border-radius: 20px; 
+            border: 2px solid var(--accent-gray);
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.05);
+        }
+        
+        .cart-summary .promo-input { 
+            border-radius: 20px; 
+            border: 1px solid var(--accent-gray); 
+            padding: 8px 15px; 
+            background-color: var(--card-bg); 
+            color: var(--text-main);
+        }
+        .cart-summary .promo-input:focus {
+            border-color: var(--accent-dark);
+            box-shadow: none;
+        }
+        
+        .quantity-controls input { 
+            width: 40px; 
+            text-align: center; 
+            border: none; 
+            background: transparent; 
+            color: var(--text-main); 
+            font-weight: bold;
+        }
+
+        .btn-dark { 
+            background-color: var(--bg-dark) !important; 
+            border-color: var(--bg-dark) !important; 
+            color: #ffffff !important; 
+            transition: all 0.3s ease;
+        }
+        .btn-dark:hover { 
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important; 
+            transform: translateY(-2px); 
+        }
+
+        footer {
+            background-color: var(--text-main) !important; 
+            border-top: none !important;
+            color: var(--bg-light);
+        }
+        footer .btn-dark {
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important;
+            color: #ffffff !important; 
+            transition: all 0.3s ease;
+        }
+        footer .btn-dark:hover {
+            background-color: var(--bg-light) !important; 
+            border-color: var(--bg-light) !important;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 768px) {
+            #cart-title { font-size: 32px; }
+
+            .cart-item {
+                flex-wrap: wrap;
+                position: relative;
+                padding: 16px !important;
+            }
+            .cart-item img {
+                width: 90px !important;
+                height: 125px !important;
+                margin-right: 14px !important;
+                margin-bottom: 0;
+            }
+            .cart-item .flex-grow-1 {
+                flex: 1 1 calc(100% - 110px);
+                min-width: 0;
+            }
+            .cart-item h5 { font-size: 17px !important; }
+            .cart-item p { font-size: 14px !important; }
+
+            .quantity-controls {
+                margin: 12px 0 0 0 !important;
+            }
+            .cart-item .fw-bold.me-4 {
+                margin: 12px 0 0 16px !important;
+                font-size: 17px !important;
+            }
+            .remove-btn {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+          <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="index.html">
+                <img src="images/cover55.jpg" alt="Логотип BoundTom" class="rounded-circle me-2 me-md-3 object-fit-cover" style="width: 50px; height: 50px; border: 2px solid var(--accent-dark);">
+                <span class="fw-bold">BoundTom</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <i class="bi bi-list fs-2" style="color: var(--text-main);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center pt-3 pt-lg-0">
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="index.html">Главная</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="catalog.html">Каталог</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="cart.html">Корзина</a>
+                  <a href="login.html" class="mt-2 mt-lg-0" style="color: var(--text-main);"><i class="bi bi-person fs-4"></i></a>
+                </div>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <div class="container py-3 px-4 px-lg-5">
+            <button onclick="history.back()" class="btn btn-dark rounded-pill px-4 fw-bold" style="background-color: var(--bg-dark) !important; border-color: var(--bg-dark) !important;">
+                <i class="bi bi-arrow-left me-2"></i>Назад
+            </button>
+        </div>
+        <div class="container py-5 px-4 px-lg-5">
+            <h1 id="cart-title">Ваша корзина</h1>
+            
+            <div class="row">
+                <section class="col-lg-8 mb-4" id="cart-items-container">
+                    <!-- Товары добавляются скриптом -->
+                </section>
+
+                <aside class="col-lg-4">
+                    <div class="cart-summary p-4 mb-4">
+                        <form id="promo-form" class="d-flex mb-3">
+                            <input type="text" id="promo-input" name="promo" class="form-control promo-input me-2" placeholder="Промокод" autocomplete="off">
+                            <button type="submit" class="btn btn-dark rounded-pill px-4">Применить</button>
+                        </form>
+                        <div id="promo-message" class="small mb-3 fw-bold" style="min-height: 20px;"></div>
+
+                        <div class="fs-5 mb-2 d-flex justify-content-between" style="color: var(--text-main);">
+                            <span>Сумма:</span>
+                            <span id="subtotal-price">0 ₽</span>
+                        </div>
+                        <div class="fs-5 mb-3 d-flex justify-content-between text-success fw-bold" id="discount-row" style="display: none !important;">
+                            <span>Скидка:</span>
+                            <span id="discount-amount">-0 ₽</span>
+                        </div>
+                        
+                        <hr style="border-color: var(--accent-gray);">
+                        
+                        <div class="fs-4 mb-0 fw-bold d-flex justify-content-between" style="color: var(--text-main);">
+                            <span>К оплате:</span>
+                            <span id="total-price">0 ₽</span>
+                        </div>
+                    </div>
+
+                    <a href="checkout.html" class="btn btn-dark w-100 rounded-pill py-3 fs-5 d-flex justify-content-between align-items-center px-4">
+                        <span>Оформить заказ</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <a href="admin.html" class="btn btn-dark fw-bold rounded-pill px-4 py-2">Административная панель</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const cartContainer = document.getElementById('cart-items-container');
+            const subtotalPriceEl = document.getElementById('subtotal-price');
+            const totalPriceEl = document.getElementById('total-price');
+            const discountRow = document.getElementById('discount-row');
+            const discountAmountEl = document.getElementById('discount-amount');
+            
+            const promoForm = document.getElementById('promo-form');
+            const promoInput = document.getElementById('promo-input');
+            const promoMessage = document.getElementById('promo-message');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let discountMultiplier = 0;
+
+            function renderCart() {
+                cartContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartContainer.innerHTML = '<div class="alert alert-light text-center py-5 rounded-4 fs-5 shadow-sm" style="background-color: var(--card-bg); color: var(--text-main); border: 2px solid var(--accent-gray);">Ваша корзина пуста. <br><a href="catalog.html" class="fw-bold" style="color: var(--accent-dark);">Перейти в каталог</a></div>';
+                    subtotalPriceEl.innerText = '0 ₽';
+                    totalPriceEl.innerText = '0 ₽';
+                    discountRow.style.display = 'none';
+                    return;
+                }
+
+                let subtotal = 0;
+
+                cart.forEach((item, index) => {
+                    subtotal += item.price * item.qty;
+
+                    const article = document.createElement('article');
+                    article.className = 'cart-item d-flex align-items-center p-3 mb-4';
+                    article.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="rounded-3 me-4 flex-shrink-0 object-fit-cover" style="width: 170px; height: 230px;">
+                        <div class="flex-grow-1">
+                            <h5 class="fw-bold mb-1" style="font-size: 24px;">${item.title}</h5>
+                            <p class="mb-0" style="font-size: 18px; color: var(--text-muted);">${item.author}</p>
+                        </div>
+
+                        <div class="d-flex align-items-center mx-4 quantity-controls border border-dark rounded-pill px-2 py-1">
+                            <button class="btn btn-sm p-0 px-2 qty-minus" style="color: var(--text-main);" data-index="${index}">-</button>
+                            <input type="text" class="qty-input" value="${item.qty}" readonly>
+                            <button class="btn btn-sm p-0 px-2 qty-plus" style="color: var(--text-main);" data-index="${index}">+</button>
+                        </div>
+
+                        <div class="fw-bold me-4" style="font-size: 20px;">${item.price * item.qty} р.</div>
+                        
+                        <button class="btn p-0 remove-btn" style="color: var(--text-main);" data-index="${index}"><i class="bi bi-x-lg fs-5"></i></button>
+                    `;
+                    cartContainer.appendChild(article);
+                });
+
+                let discount = Math.round(subtotal * discountMultiplier);
+                let total = subtotal - discount;
+
+                subtotalPriceEl.innerText = subtotal + ' ₽';
+                totalPriceEl.innerText = total + ' ₽';
+
+                if (discount > 0) {
+                    discountRow.style.display = 'flex';
+                    discountAmountEl.innerText = '-' + discount + ' ₽';
+                } else {
+                    discountRow.style.display = 'none';
+                }
+
+                attachEvents();
+            }
+
+            function attachEvents() {
+                document.querySelectorAll('.qty-plus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        cart[index].qty += 1;
+                        saveAndRender();
+                    });
+                });
+
+                document.querySelectorAll('.qty-minus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        if (cart[index].qty > 1) {
+                            cart[index].qty -= 1;
+                            saveAndRender();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        cart.splice(index, 1);
+                        saveAndRender();
+                    });
+                });
+            }
+
+            function saveAndRender() {
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+
+            promoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const code = promoInput.value.trim().toUpperCase();
+
+                if (code === 'BOOK24') {
+                    if (discountMultiplier === 0.1) {
+                        promoMessage.innerHTML = '<span class="text-warning">Этот промокод уже применен!</span>';
+                    } else {
+                        discountMultiplier = 0.1;
+                        promoMessage.innerHTML = '<span class="text-success">Промокод применен! Скидка 10%</span>';
+                        promoInput.disabled = true;
+                        renderCart();
+                    }
+                } else {
+                    promoMessage.innerHTML = '<span class="text-danger">Неверный промокод</span>';
+                }
+            });
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книга - Книжный магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-light: #B8B0A0;
+            --bg-dark: #282828;
+            --text-main: #181818;
+            --text-muted: #504848;
+            --accent-gray: #887878;
+            --accent-dark: #484048;
+            --card-bg: #F4F1EA;
+        }
+
+        body { font-family: Georgia, serif; background-color: var(--bg-light) !important; color: var(--text-main); }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.7) !important; 
+            border-bottom: 2px solid var(--accent-dark) !important;
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.1);
+        }
+        .navbar-brand span { color: var(--text-main); font-size: 20px; }
+        .nav-link { color: var(--text-main) !important; transition: color 0.3s ease; }
+        .nav-link:hover { color: var(--accent-gray) !important; }
+
+        .product-card { 
+            background-color: #ffffff; 
+            border-radius: 20px; 
+            border: 2px solid var(--accent-gray);
+            box-shadow: 0 4px 12px rgba(24, 24, 24, 0.05);
+        }
+        .book-title { color: var(--text-main) !important; font-weight: bold; }
+        .text-secondary { color: var(--text-muted) !important; }
+        .text-warning { color: #c9a04b !important; }
+
+        .btn-success { 
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important; 
+            color: #ffffff !important; 
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+        .btn-success:hover { background-color: var(--bg-dark) !important; border-color: var(--bg-dark) !important; }
+        
+        .btn-outline-secondary { color: var(--text-main) !important; border-color: var(--accent-gray) !important; border-radius: 30px; }
+        .btn-outline-secondary:hover { background-color: var(--accent-gray) !important; color: #ffffff !important; }
+
+        footer {
+            background-color: var(--text-main) !important; 
+            border-top: none !important;
+            color: var(--bg-light);
+        }
+        footer .btn-dark {
+            background-color: var(--accent-gray) !important; 
+            border-color: var(--accent-gray) !important;
+            color: #ffffff !important; 
+            transition: all 0.3s ease;
+        }
+        footer .btn-dark:hover {
+            background-color: var(--bg-light) !important; 
+            border-color: var(--bg-light) !important;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 768px) {
+            .product-card { padding: 16px !important; }
+            .book-title { font-size: 24px !important; }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+          <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="index.html">
+                <img src="images/cover55.jpg" alt="Логотип BoundTom" class="rounded-circle me-2 me-md-3 object-fit-cover" style="width: 50px; height: 50px; border: 2px solid var(--accent-dark);">
+                <span class="fw-bold">BoundTom</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <i class="bi bi-list fs-2" style="color: var(--text-main);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center pt-3 pt-lg-0">
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="index.html">Главная</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="catalog.html">Каталог</a>
+                  <a class="nav-link me-lg-4 fw-bold mb-2 mb-lg-0" href="cart.html">Корзина</a>
+                  <a href="login.html" class="mt-2 mt-lg-0" style="color: var(--text-main);"><i class="bi bi-person fs-4"></i></a>
+                </div>
+            </div>
+          </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <div class="container py-3">
+            <button onclick="history.back()" class="btn btn-dark rounded-pill px-4 fw-bold" style="background-color: var(--bg-dark) !important; border-color: var(--bg-dark) !important;">
+                <i class="bi bi-arrow-left me-2"></i>Назад
+            </button>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="product-card p-4 text-center">
+                        <img id="book-cover" src="images/cat1.jpg" alt="Обложка" class="img-fluid rounded-3 mb-4 shadow" style="max-height: 500px;">
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="product-card p-4 mb-4">
+                        <h1 id="book-title" class="fw-bold mb-2 fs-3">Загрузка...</h1>
+                        <div id="book-author" class="text-secondary mb-3 fs-5">Автор: ...</div>
+                        
+                        <div class="text-warning mb-4 fs-5 d-flex align-items-center">
+                            <div id="book-stars"></div>
+                            <span id="book-reviews" class="text-muted fs-6 ms-2"></span>
+                        </div>
+
+                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between border-top border-bottom py-3 mb-3 gap-3" style="border-color: var(--accent-gray) !important;">
+                            <div id="book-price" class="fs-2 fw-bold" style="color: var(--text-main);">... р.</div>
+                            
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button id="add-to-cart-btn" class="btn btn-success px-4 fw-bold">В корзину</button>
+                                <button class="btn btn-outline-secondary px-3">В избранное</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card p-4 mb-4">
+                        <ul class="list-unstyled mb-0 lh-lg fs-6" style="color: var(--text-main);">
+                            <li><strong>Издательство:</strong> Эксмо</li>
+                            <li><strong>Год издания:</strong> 2023</li>
+                            <li><strong>Количество страниц:</strong> 416</li>
+                            <li><strong>Переплет:</strong> Мягкий</li>
+                            <li><strong>ISBN:</strong> 978-5-04-113214-4</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-card p-4 mb-0">
+                        <h5 class="fw-bold mb-3" style="color: var(--text-main);">Аннотация</h5>
+                        <p id="book-description" class="mb-0 lh-base" style="text-align: justify; color: var(--text-muted);">
+                            Загрузка описания...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <a href="admin.html" class="btn btn-dark fw-bold rounded-pill px-4 py-2">Административная панель</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const books = {
+            1: { title: "Грозовой перевал", author: "Эмили Бронте", price: "340", image: "images/cat1.jpg", rating: 4.5, reviews: 12, description: "Классического романа о роковой страсти Хитклифа и Кэтрин..." },
+            2: { title: "Тайна черного дракона", author: "Анна Джейн", price: "600", image: "images/cat2.jpg", rating: 5, reviews: 45, description: "Увлекательная история о магии, драконах и тайнах..." },
+            3: { title: "Книжная кухня", author: "Ким Чжи Хе", price: "470", image: "images/cat3.jpg", rating: 4, reviews: 8, description: "Тёплая и уютная история о маленьком книжном магазине..." },
+            4: { title: "Письма о добром и прекрасном", author: "Дмитрий Сергеевич Лихачёв", price: "400", image: "images/cat4.jpg", rating: 5, reviews: 120, description: "Сборник писем выдающегося академика..." },
+            5: { title: "Хозяин болота", author: "Даха Тараторина", price: "510", image: "images/cat5.jpg", rating: 3.5, reviews: 5, description: "Мрачное фэнтези о существах, живущих на болотах..." },
+            6: { title: "Мистический детектив", author: "Лариса Назарова, Анастасия Лозинская", price: "320", image: "images/cat6.jpg", rating: 4, reviews: 14, description: "Сборник захватывающих историй..." },
+            7: { title: "Темное прошлое", author: "Анна Старобинец", price: "190", image: "images/cat7.jpg", rating: 4.5, reviews: 22, description: "Психологический триллер..." },
+            8: { title: "С любовью из книжного", author: "Ольга Попова", price: "430", image: "images/cat8.jpg", rating: 5, reviews: 31, description: "Романтическая история о том, как книги соединяют сердца..." },
+            9: { title: "Из Лондона с любовью", author: "Сара Джио", price: "545", image: "images/cat9.jpg", rating: 4, reviews: 19, description: "Современный роман о поиске себя, любви и вдохновения..." }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('id') || "1";
+        const currentBook = books[bookId];
+
+        function getStarsHTML(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                if (rating >= i) html += '<i class="bi bi-star-fill"></i>';
+                else if (rating >= i - 0.5) html += '<i class="bi bi-star-half"></i>';
+                else html += '<i class="bi bi-star"></i>';
+            }
+            return html;
+        }
+
+        if (currentBook) {
+            document.getElementById('book-title').textContent = currentBook.title;
+            document.getElementById('book-author').textContent = `Автор: ${currentBook.author}`;
+            document.getElementById('book-price').textContent = `${currentBook.price} р.`;
+            document.getElementById('book-cover').src = currentBook.image;
+            document.getElementById('book-description').textContent = currentBook.description;
+            document.getElementById('book-stars').innerHTML = getStarsHTML(currentBook.rating);
+            document.getElementById('book-reviews').textContent = `(${currentBook.reviews} отзывов)`;
+            document.title = currentBook.title + " - Книжный магазин";
+        }
+
+        document.getElementById('add-to-cart-btn').addEventListener('click', function() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingBook = cart.find(item => item.id === bookId);
+            
+            if (existingBook) {
+                existingBook.qty += 1;
+            } else {
+                cart.push({
+                    id: bookId,
+                    title: currentBook.title,
+                    author: currentBook.author,
+                    price: parseInt(currentBook.price),
+                    image: currentBook.image,
+                    qty: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.href = 'cart.html';
+        });
+    </script>
+</body>
+</html>
